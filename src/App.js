@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-function App() {
+// layout & nav
+import Sidebar from './components/Sidebar';
+
+// pages/components
+import Home from './pages/Home';
+import StudentList from './components/StudentList';
+import CourseList from './components/CourseList';
+import SectionList from './components/SectionList';
+import InstructorList from './components/InstructorList';
+import FacultyList from './components/FacultyList';
+import EnrollStudent from './components/EnrollStudent';
+
+// global styles
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/theme.css';
+import './components/Sidebar.css'; // <-- new
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="u-shell">
+        <Sidebar />
+        <main className="u-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/students" element={<StudentList />} />
+            <Route path="/courses" element={<CourseList />} />
+            <Route path="/sections" element={<SectionList />} />
+            <Route path="/instructors" element={<InstructorList />} />
+            <Route path="/faculties" element={<FacultyList />} />
+            <Route path="/enroll" element={<EnrollStudent />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
-
-export default App;

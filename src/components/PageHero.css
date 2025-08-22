@@ -1,0 +1,43 @@
+/* src/components/PageHero.css */
+/* Uses the same public/hero.jpg you already have */
+.page-hero {
+  position: relative;
+  min-height: 220px;
+  background: linear-gradient(180deg, #1b1b1f 0%, #101014 100%),
+              url('/hero.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  margin-bottom: 20px;
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 380px at 20% 10%, rgba(155, 17, 30, .25), transparent 60%),
+    linear-gradient(135deg, rgba(14,18,60,.55), rgba(10,11,18,.70));
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(16px, 4vw, 28px);
+  color: #fff;
+}
+
+.page-hero__title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  letter-spacing: .2px;
+}
+
+.page-hero__subtitle {
+  font-size: clamp(14px, 1.8vw, 18px);
+  opacity: .95;
+  margin: 0;
+}

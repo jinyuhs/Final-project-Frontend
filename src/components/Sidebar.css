@@ -1,0 +1,110 @@
+.u-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 280px;
+  min-width: 260px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf7f7 100%);
+  border-right: 1px solid rgba(0,0,0,.06);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.05);
+  z-index: 10;
+}
+
+/* Brand area with logo */
+.u-brand {
+  height: 92px;                 /* a bit taller to show logo nicely */
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 8px 16px rgba(0,0,0,.04);
+  display: grid;
+  place-items: center;
+  padding: 10px 12px;
+}
+.u-brand-img {
+  max-width: 140px;             /* adjust if needed */
+  max-height: 64px;
+  height: auto;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+
+.u-nav {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 12px 24px rgba(0,0,0,.05);
+}
+
+.u-section-label {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #9aa4b2;
+  padding: 8px 12px 6px;
+}
+
+.u-link {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 6px;
+  border-radius: 12px;
+  color: #2b2f36;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .05s ease, background .2s ease, color .2s ease;
+  border: 1px solid transparent;
+}
+.u-link .u-ico {
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  color: #9B111E; /* crimson */
+  font-size: 16px;
+}
+.u-link:hover {
+  background: #fef2f3;
+  border-color: rgba(155,17,30,.18);
+  transform: translateY(-1px);
+  color: #111;
+}
+.u-link.active {
+  background: linear-gradient(180deg, #fff 0%, #fff5f6 100%);
+  border-color: rgba(155,17,30,.28);
+  box-shadow: 0 10px 22px rgba(155,17,30,.08);
+  color: #111;
+}
+
+.u-divider {
+  height: 1px;
+  background: rgba(0,0,0,.06);
+  margin: 10px 6px;
+}
+
+.u-sidebar-footer { margin-top: auto; }
+.u-foot-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.05);
+}
+.u-foot-title { font-weight: 700; margin-bottom: 6px; }
+.u-foot-note { font-size: .9rem; color: #6b7280; }
+
+@media (max-width: 992px) {
+  .u-sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    min-width: 0;
+  }
+}
